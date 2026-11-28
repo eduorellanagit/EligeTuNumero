@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel del creador — EligeTuNumero</title>
+  <meta name="description" content="Panel privado del creador de rifas." />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#234DE0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/png" href="assets/logo/icon.png">
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/buttons.css" />
+  <link rel="stylesheet" href="css/badges.css" />
+  <link rel="stylesheet" href="css/modal.css" />
+  <link rel="stylesheet" href="css/error-modal.css" />
+  <link rel="stylesheet" href="css/page-loader.css" />
+  <link rel="stylesheet" href="css/creator-panel.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/credit-balance.css" />
+  <link rel="stylesheet" href="css/profile-section.css" />
+  <link rel="stylesheet" href="css/account-section.css" />
+  <link rel="stylesheet" href="css/payments-validator.css" />
+  <link rel="stylesheet" href="css/my-raffles.css" />
+  <link rel="stylesheet" href="css/credit-purchase.css" />
+  <link rel="stylesheet" href="css/confirmation.css" />
+  <link rel="stylesheet" href="css/create-raffle.css" />
+  <link rel="stylesheet" href="css/custom-select.css" />
+  <link rel="stylesheet" href="css/carousel.css" />
+</head>
+<body data-requires-auth>
+
+  <!-- Pantalla de carga: se quita sola (js/common/page-loader.js) -->
+  <div class="page-loader" id="page-loader" role="status" aria-live="polite">
+    <div class="page-loader__spinner" aria-hidden="true"></div>
+    <p class="page-loader__text">Cargando...</p>
+  </div>
+
+
+  <div class="panel-page">
+    <header class="panel-topbar">
+      <a href="index.html" class="panel-topbar__logo">EligeTuNumero</a>
+      <button class="back-button" onclick="history.back()"><span data-icon="arrow-left"></span> Volver</button>
+    </header>
+
+    <div class="panel-body">
+      <aside class="sidebar">
+        <p class="sidebar__title">Panel del creador</p>
+        <button class="sidebar__toggle" id="sidebar-toggle-btn" aria-expanded="false" aria-controls="sidebar-nav">
+          <span data-icon="menu"></span> Opciones
+        </button>
+        <nav id="sidebar-nav">
+          <button class="sidebar__tab" data-tab="perfil">
+            <span data-icon="user"></span> Perfil y cobro
+          </button>
+          <button class="sidebar__tab" data-tab="crear">
+            <span data-icon="plus"></span> Crear rifa
+          </button>
+          <button class="sidebar__tab" data-tab="pagos">
+            <span data-icon="receipt"></span> Validar pagos
+          </button>
+          <button class="sidebar__tab is-active" data-tab="rifas">
+            <span data-icon="ticket"></span> Mis rifas y créditos
+          </button>
+          <button class="sidebar__tab" data-tab="cuenta">
+            <span data-icon="shield"></span> Cuenta y privacidad
+          </button>
+          <!-- Solo la cuenta de soporte la ve: control-panel.js le quita "hidden" -->
+          <button class="sidebar__tab" data-tab="control" id="control-tab" hidden>
+            <span data-icon="receipt"></span> Panel de control
+          </button>
+        </nav>
+      </aside>
+
+      <main class="panel-content">
+
+        <!-- Sección: Perfil y datos de cobro -->
+        <section class="panel-section" data-section="perfil">
+          <h2 class="section-heading">Perfil y datos de cobro</h2>
+          <p class="section-subheading">
+            Esta información se usa para identificarte ante quienes compran números y para mostrar dónde
+            transferir.
+          </p>
+
+          <form class="profile-form" id="profile-form">
+            <div class="profile-form__readonly">
+              <div class="profile-form__readonly-row">
+                <span>Email</span>
+                <strong id="profile-readonly-email"></strong>
+              </div>
+              <div class="profile-form__readonly-row">
+                <span>Proveedor</span>
+                <strong id="profile-readonly-provider"></strong>
+              </div>
+            </div>
+
+            <div class="profile-form__grid">
+              <label class="field">
+                <span>Nombre completo</span>
+                <input id="profile-name" required maxlength="120" placeholder="Ej: Juan Pérez" />
+              </label>
+              <label class="field">
+                <span>DNI (sin puntos)</span>
+                <input id="profile-dni" required inputmode="numeric" maxlength="8" placeholder="Ej: 34567890" />
+              </label>
+              <label class="field">
+                <span>WhatsApp de atención pública</span>
+                <input id="profile-whatsapp" required maxlength="30" placeholder="Ej: 3813401680" />
+              </label>
+              <label class="field">
+                <span>Titular de la cuenta bancaria</span>
+                <input id="profile-holder" required maxlength="120" placeholder="Ej: Juan Pérez" />
+              </label>
+              <label class="field">
+                <span>CBU / CVU</span>
+                <input id="profile-cbu" required inputmode="numeric" maxlength="30" placeholder="22 dígitos" />
+              </label>
+              <label class="field">
+                <span>Alias</span>
+                <input id="profile-alias" required maxlength="20" placeholder="Ej: juan.perez.mp" />
+              </label>
+            </div>
+
+            <div class="profile-form__footer">
+              <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Sección: Crear rifa -->
+        <section class="panel-section" data-section="crear">
+          <h2 class="section-heading">Publicar una rifa nueva</h2>
+          <p class="section-subheading">
+            Se descuenta 1 crédito en el momento en que confirmás la publicación.
+          </p>
+
+          <p class="create-raffle-error" id="create-raffle-no-credits" style="margin-top: 16px;">
+            No tenés créditos disponibles. Comprá un paquete desde "Mis rifas y créditos" antes de publicar.
+          </p>
+
+          <p class="create-raffle-error" id="create-raffle-incomplete-profile" style="margin-top: 16px;">
+            Antes de publicar, completá tus datos de cobro en "Mi perfil": los compradores los usan para transferirte.
+          </p>
+
+          <form class="create-raffle-form" id="create-raffle-form">
+            <div class="form-card">
+              <h3>Datos generales</h3>
+              <div class="create-raffle-grid">
+                <label class="field field--full">
+                  <span>Título</span>
+                  <input id="cr-title" placeholder="Ej: Gran Sorteo Moto 110cc 0km" required maxlength="45" />
+                </label>
+                <label class="field field--full">
+                  <span>Descripción</span>
+                  <textarea id="cr-description" placeholder="" required maxlength="200"></textarea>
+                </label>
+                <label class="field field--full">
+                  <span>Reglas y condiciones</span>
+                  <textarea id="cr-rules" placeholder="Ej: El sorteo se realiza el 30/11 por la Lotería Nacional. Solo mayores de 18." required maxlength="1000"></textarea>
+                  <small class="field-help">Conviene incluir la fecha del sorteo y cómo se elige al ganador.</small>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <h3>Premios</h3>
+              <p class="form-card__hint">
+                Cargá al menos 3 premios y hasta 9, uno por uno.
+                <span class="form-card__hint-line">Las fotos se recortan solas en cuadrado (1:1).</span>
+              </p>
+              <div class="prize-carousel-wrapper">
+                <div class="prizes-grid" id="prizes-container"></div>
+              </div>
+              <div class="prize-nav-mobile" id="prize-nav-mobile"></div>
+              <button type="button" class="btn btn-secondary" id="add-prize-btn" style="margin-top: 16px;">
+                <span data-icon="plus"></span> Agregar premio
+              </button>
+            </div>
+
+            <div class="form-card">
+              <h3>Números y plazo</h3>
+              <div class="create-raffle-grid">
+                <label class="field">
+                  <span>Cantidad de números</span>
+                  <select id="cr-quantity" data-custom-select>
+                    <option value="30">30</option>
+                    <option value="60">60</option>
+                    <option value="100" selected>100</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Precio por número (en tu moneda local)</span>
+                  <input id="cr-price" type="number" min="1" step="1" value="3500" placeholder="Ej: 3500" required />
+                </label>
+                <label class="field">
+                  <span>Máximo de números por compra</span>
+                  <select id="cr-max-per-purchase" data-custom-select>
+                    <option value="1">1 número</option>
+                    <option value="3" selected>3 números</option>
+                    <option value="5">5 números</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Plazo de vigencia</span>
+                  <select id="cr-duration" data-custom-select>
+                    <option value="20">20 días</option>
+                    <option value="25">25 días</option>
+                    <option value="30" selected>30 días</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <p class="create-raffle-error" id="create-raffle-error"></p>
+
+            <div class="form-footer">
+              <span class="form-footer__note">
+                Créditos disponibles: <strong id="create-raffle-credits-note">0</strong>
+              </span>
+              <button type="submit" class="btn btn-primary" id="create-raffle-submit">Publicar rifa</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Sección: Validador de pagos -->
+        <section class="panel-section" data-section="pagos">
+          <h2 class="section-heading">Validador de pagos</h2>
+          <p class="section-subheading">Cada fila es una reserva de número esperando que confirmes la transferencia.</p>
+
+          <div class="validator-tabs" id="validator-tabs">
+            <button class="validator-tab is-active" data-tab="pendientes">
+              Pendientes <span class="validator-tab__count" id="count-pendientes">0</span>
+            </button>
+            <button class="validator-tab" data-tab="aceptados">
+              Aceptados <span class="validator-tab__count" id="count-aceptados">0</span>
+            </button>
+            <button class="validator-tab" data-tab="rechazados">
+              Rechazados <span class="validator-tab__count" id="count-rechazados">0</span>
+            </button>
+          </div>
+
+          <div class="validator-list" id="validator-list"></div>
+        </section>
+
+        <!-- Sección: Mis rifas y créditos -->
+        <section class="panel-section is-active" data-section="rifas">
+          <h2 class="section-heading">Mis rifas y créditos</h2>
+          <p class="section-subheading">El saldo se descuenta en el momento en que publicás una rifa nueva.</p>
+
+          <div class="raffles-layout">
+            <div id="credit-balance-container"></div>
+            <div class="raffles-list" id="raffles-list"></div>
+          </div>
+        </section>
+
+        <!-- Sección: Cuenta y privacidad (por ahora los botones no hacen nada) -->
+        <section class="panel-section" data-section="cuenta">
+          <h2 class="section-heading">Cuenta y privacidad</h2>
+          <p class="section-subheading">Pedidos sobre tus datos, tus créditos y tu cuenta.</p>
+
+          <div class="account-actions">
+            <div class="account-action">
+              <div class="account-action__text">
+                <h3>Pedir mis datos</h3>
+                <p>Descargá una copia de los datos personales que guardamos de tu cuenta.</p>
+              </div>
+              <button type="button" class="btn btn-secondary" data-account-action="export-data">Pedir mis datos</button>
+            </div>
+
+            <div class="account-action">
+              <div class="account-action__text">
+                <h3>Devolución de créditos</h3>
+                <p>Pedí la devolución de tus compras de créditos de los últimos 10 días.</p>
+              </div>
+              <button type="button" class="btn btn-secondary" data-account-action="refund-credits">Solicitar devolución</button>
+            </div>
+
+            <div class="account-action">
+              <div class="account-action__text">
+                <h3>Soporte</h3>
+                <p>Escribinos si tenés una duda o un problema con tu cuenta o tus rifas.</p>
+              </div>
+              <button type="button" class="btn btn-secondary" data-account-action="contact-support">Contactar a soporte</button>
+            </div>
+
+            <div class="account-action">
+              <div class="account-action__text">
+                <h3>Cerrar sesión</h3>
+                <p>Al salir se tendrá que volver a iniciar sesión para ingresar a tu cuenta.</p>
+              </div>
+              <button type="button" class="btn btn-secondary" data-account-action="logout">Cerrar sesión</button>
+            </div>
+
+            <div class="account-action account-action--danger">
+              <div class="account-action__text">
+                <h3>Desactivar cuenta</h3>
+                <p>Dejá de usar tu cuenta de creador.</p>
+              </div>
+              <button type="button" class="btn btn-danger" data-account-action="deactivate-account">Desactivar cuenta</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sección: Panel de control (solo para la cuenta de soporte) -->
+        <section class="panel-section" data-section="control">
+          <h2 class="section-heading">Panel de control</h2>
+          <p class="section-subheading">Solicitudes enviadas por los usuarios.</p>
+
+          <div class="validator-tabs" id="requests-tabs">
+            <button class="validator-tab is-active" data-tab="recibidos">
+              Recibidos <span class="validator-tab__count" id="count-recibidos">0</span>
+            </button>
+            <button class="validator-tab" data-tab="revisados">
+              Revisados <span class="validator-tab__count" id="count-revisados">0</span>
+            </button>
+            <button class="validator-tab" data-tab="todos">
+              Todos <span class="validator-tab__count" id="count-todos">0</span>
+            </button>
+          </div>
+
+          <div class="validator-list" id="requests-list"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal genérico, usado por el validador de pagos -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="modal-title"></h3>
+        <button class="modal-close" id="modal-close-btn" aria-label="Cerrar"><span data-icon="close"></span></button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data/plans.js"></script>
+  <script src="js/common/validators.js"></script>
+  <script src="js/common/icons.js"></script>
+  <script src="js/common/custom-select.js"></script>
+  <script src="js/common/render-icons.js"></script>
+  <script src="js/common/modal.js"></script>
+  <script src="js/common/image-utils.js"></script>
+  <script src="js/auth/session.js"></script>
+  <script src="js/common/page-loader.js"></script>
+  <script src="js/common/error-modal.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/creator/state.js"></script>
+  <script src="js/creator/tabs.js"></script>
+  <script src="js/creator/profile.js"></script>
+  <script src="js/creator/payments.js"></script>
+  <script src="js/creator/raffles.js"></script>
+  <script src="js/creator/account.js"></script>
+  <script src="js/creator/control-panel.js"></script>
+  <script src="js/common/scroll-reveal.js"></script>
+  <script src="js/creator/create-raffle.js"></script>
+</body>
+</html>

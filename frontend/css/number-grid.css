@@ -1,0 +1,136 @@
+.grid-legend {
+  display: flex;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+/* "Ver reglas": enlace al final de las referencias */
+.grid-legend__rules {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.grid-legend__rules:hover {
+  text-decoration: underline;
+}
+
+.rules-modal__text {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.grid-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.grid-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.grid-legend .dot-available {
+  background: var(--cell-available);
+}
+
+.grid-legend .dot-reserved {
+  background: var(--cell-reserved);
+}
+
+.grid-legend .dot-paid {
+  background: var(--cell-paid);
+}
+
+.number-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 8px;
+}
+
+.number-cell {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.number-cell--disponible:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.number-cell--disponible:active,
+.number-cell--selected:active {
+  transform: scale(0.92);
+}
+
+.number-cell--selected {
+  animation: popIn 0.15s ease both;
+}
+
+.number-cell--disponible {
+  background: var(--cell-available);
+  color: var(--cell-text);
+}
+
+.number-cell--reservado {
+  background: var(--cell-reserved);
+  color: var(--cell-text);
+  cursor: not-allowed;
+}
+
+.number-cell--pagado {
+  background: var(--cell-paid);
+  color: var(--cell-text);
+  cursor: not-allowed;
+}
+
+.number-cell--selected {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* Al llegar al máximo de números por compra, todos los que no se pueden elegir (disponibles,
+   en revisión y pagados) se ven más claros */
+.number-cell--limit {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.number-cell--limit:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Columnas por cantidad de números, sin dejar casilleros sueltos en la última fila:
+   PC y tablet: 10 columnas para las tres (30 → 10×3 · 60 → 10×6 · 100 → 10×10)
+   Celular:     30 → 5×6 · 60 → 6×10 · 100 → 5×20 */
+.number-grid,
+.number-grid[data-total="30"],
+.number-grid[data-total="60"],
+.number-grid[data-total="100"] {
+  grid-template-columns: repeat(10, 1fr);
+}
+
+@media (max-width: 700px) {
+  .number-grid[data-total="30"] { grid-template-columns: repeat(5, 1fr); }
+  .number-grid[data-total="60"] { grid-template-columns: repeat(6, 1fr); }
+  .number-grid[data-total="100"] { grid-template-columns: repeat(5, 1fr); }
+}

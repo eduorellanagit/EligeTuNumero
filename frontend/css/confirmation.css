@@ -1,0 +1,65 @@
+.purchase-confirmed {
+  text-align: center;
+  padding: var(--space-5) 0;
+}
+
+.purchase-confirmed__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-success-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-5);
+}
+
+.purchase-confirmed__icon .icon-svg {
+  width: 26px;
+  height: 26px;
+}
+
+.purchase-confirmed h4 {
+  font-size: 1.2rem;
+  margin-bottom: var(--space-4);
+}
+
+.purchase-confirmed p {
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+  max-width: 380px;
+  margin: 0 auto var(--space-6);
+}
+
+/* Texto seguido de dos botones: un poco más de espacio abajo (botones) que arriba (título) */
+.purchase-confirmed p:has(+ .detail-actions) {
+  margin-bottom: var(--space-5);
+}
+
+.purchase-confirmed p + .detail-actions {
+  margin-top: 0;
+}
+
+/* Variantes de la pantalla de resultado: pago pendiente (ámbar) y pago rechazado (rojo) */
+.purchase-confirmed__icon--pending {
+  background: var(--color-warning-bg);
+}
+
+.purchase-confirmed__icon--error {
+  background: var(--color-danger-bg);
+}
+
+/* Dos botones que se reparten todo el ancho (Cerrar / Continuar, Copiar link / Ver mis rifas) */
+.purchase-confirmed .detail-actions {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.purchase-confirmed .detail-actions .btn {
+  flex: 1;
+}
+
+.purchase-confirmed .raffle-created__link-box {
+  margin: 0 0 var(--space-2);
+}

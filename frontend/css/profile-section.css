@@ -1,0 +1,92 @@
+.profile-form {
+  margin-top: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+.profile-form__readonly {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-6);
+  font-size: 0.9rem;
+}
+
+.profile-form__readonly-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px var(--space-3);
+}
+
+.profile-form__readonly-row span {
+  color: var(--color-text-faint);
+  flex-shrink: 0;
+}
+
+/* Emails largos: letra más chica y, si aun así no entran, bajan de línea sin cortar palabras raro */
+.profile-form__readonly-row strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-form__readonly-row strong.is-long {
+  font-size: 0.85rem;
+}
+
+.profile-form__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4) var(--space-4);
+}
+
+.profile-form__footer {
+  margin-top: var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-4);
+}
+
+.profile-form__saved {
+  color: var(--color-success);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 700px) {
+  .profile-form__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Error al guardar el perfil (datos inválidos o problema de conexión) */
+.profile-form__error {
+  color: var(--color-danger, #c0392b);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Celulares: el botón ocupa todo el ancho (igual que los campos) y los avisos
+   ("Cambios guardados." o el error) quedan arriba del botón. */
+@media (max-width: 700px) {
+  .profile-form__footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+  }
+
+  .profile-form__saved,
+  .profile-form__error {
+    text-align: center;
+  }
+
+  .profile-form__footer .btn {
+    width: 100%;
+  }
+}

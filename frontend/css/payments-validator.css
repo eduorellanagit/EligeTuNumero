@@ -1,0 +1,204 @@
+.validator-tabs {
+  display: flex;
+  gap: var(--space-3);
+  margin: var(--space-6) 0 var(--space-4);
+}
+
+.validator-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .validator-tabs {
+    flex-direction: column;
+  }
+
+  .validator-tab {
+    width: 100%;
+  }
+}
+
+.validator-tab.is-active {
+  border-color: var(--color-primary);
+  color: var(--color-primary-ink);
+  background: var(--color-surface-tint);
+}
+
+.validator-tab__count {
+  background: var(--color-bg);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 0.78rem;
+}
+
+.validator-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.validator-empty {
+  color: var(--color-text-faint);
+  padding: var(--space-6);
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.validator-row {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+}
+
+.validator-row__main {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px var(--space-4);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: var(--space-3);
+}
+
+.validator-row__main .badge {
+  justify-self: center;
+}
+
+.validator-row__number {
+  font-weight: 800;
+  font-family: var(--font-heading);
+  color: var(--color-primary-ink);
+}
+
+.validator-row__buyer {
+  font-weight: 600;
+}
+
+.validator-row__amount {
+  color: var(--color-text-faint);
+  justify-self: center;
+}
+
+/* Detalle dentro del modal */
+.detail-raffle {
+  background: var(--color-surface-tint);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.detail-raffle p {
+  color: var(--color-primary-ink);
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.detail-label {
+  font-size: 0.78rem;
+  color: var(--color-text-faint);
+  font-weight: 700;
+  display: block;
+}
+
+.detail-grid p {
+  margin-top: 4px;
+}
+
+.detail-whatsapp {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+.detail-receipt {
+  margin-top: var(--space-5);
+}
+
+.detail-receipt-box {
+  margin-top: 6px;
+  background: var(--color-bg);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-6);
+  text-align: center;
+  color: var(--color-text-faint);
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+.detail-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+/* Dos botones del mismo tamaño, repartiéndose todo el ancho */
+.detail-actions--equal .btn,
+.detail-actions--full .btn {
+  flex: 1;
+}
+
+@media (max-width: 700px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Comprobante real (imagen o enlace al PDF) dentro del detalle de una reserva */
+.detail-receipt-box img {
+  display: block;
+  max-width: 100%;
+  max-height: 320px;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+/* Descripción de un reporte (panel de control): texto libre, con saltos de línea */
+.detail-receipt-box.report-description {
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Detalle de solicitudes: siempre de a dos por fila (también en celular); lo largo ocupa la fila entera */
+.detail-grid--two {
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3) var(--space-4);
+}
+
+.detail-grid--two .detail-grid__full {
+  grid-column: 1 / -1;
+}
+
+.detail-grid--two p {
+  overflow-wrap: anywhere;
+}
